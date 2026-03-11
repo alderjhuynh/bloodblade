@@ -1,0 +1,62 @@
+{
+  "users": {
+    "Auraea": {
+      "salt": "b089792149d6531161fea7ccd31cacfb",
+      "hash": "c7fb0d4ed59b50b2a69dccf3e79b4c75964e570f1ab23b232207753cc9addb837da4d373fd87d537fff631c9002eebc795b150eb7392ab0a8a525e78208dd601",
+      "settings": {
+        "bindings": {
+          "forward": {
+            "key": "KeyW"
+          },
+          "back": {
+            "key": "KeyS"
+          },
+          "left": {
+            "key": "KeyA"
+          },
+          "right": {
+            "key": "KeyD"
+          },
+          "jump": {
+            "key": "Space"
+          },
+          "parry": {
+            "key": "KeyF"
+          },
+          "dash": {
+            "key": "KeyE"
+          },
+          "grapple": {
+            "key": "ShiftLeft"
+          },
+          "heavyOrBasic": {
+            "mouse": 0
+          },
+          "castSpell": {
+            "mouse": 1
+          },
+          "spellOverlay": {
+            "mouse": 2
+          },
+          "toggleCamera": {
+            "key": "F5"
+          },
+          "openChat": {
+            "key": "KeyT"
+          },
+          "playerList": {
+            "key": "Tab"
+          }
+        },
+        "spellSlots": {
+          "north": "phantomDash",
+          "east": null,
+          "south": null,
+          "west": null
+        },
+        "minimapRange": 120,
+        "debugOverlayEnabled": false
+      }
+    }
+  }
+}

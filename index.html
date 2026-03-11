@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BLOODBLADE</title>
+  <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="base.css">
+  <link rel="icon" type="image/x-icon" href="/resources/textures/icon.ico">
+</head>
+<body>
+  <div id="login-modal">
+    <div class="login-panel">
+      <div class="login-title">Log in or create an account</div>
+      <input id="login-username" type="text" placeholder="Username" maxlength="18" autocomplete="off" />
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="login-submit">Enter Arena</button>
+      <div id="login-error"></div>
+    </div>
+  </div>
+
+  <div id="instructions" style="display:none;">
+    <div style="font-size:20px;font-weight:600;">Click to lock pointer and begin</div>
+    <div style="opacity:0.8;">WASD move, Space jump, F parry, E dash/hold to sprint, Right Shift grapple, hold Tab for player list. Hold RMB to pick a spell, click MMB to cast. ESC opens settings.</div>
+    <button id="start-button">Start</button>
+  </div>
+
+  <div id="crosshair">
+    <div id="double-jump-indicator"></div>
+    <div id="double-jump-indicator-2"></div>
+  </div>
+  <div id="spell-overlay" aria-label="Spell selection">
+    <div class="spell-overlay-inner">
+      <div class="spell-quadrant q-n" data-slot="north"></div>
+      <div class="spell-quadrant q-e" data-slot="east"></div>
+      <div class="spell-quadrant q-s" data-slot="south"></div>
+      <div class="spell-quadrant q-w" data-slot="west"></div>
+      <div class="spell-center"></div>
+      <div id="spell-overlay-label"></div>
+    </div>
+  </div>
+  <div id="player-list" style="display:none;">
+    <div class="player-list-header">Online Players</div>
+    <div id="player-list-body"></div>
+  </div>
+
+  <button id="settings-button" aria-label="Open settings"></button>
+
+  <div id="minimap" aria-label="Arena minimap">
+    <canvas id="minimap-gl"></canvas>
+    <canvas id="minimap-overlay"></canvas>
+    <span class="minimap-cardinal north">N</span>
+    <span class="minimap-cardinal east">E</span>
+    <span class="minimap-cardinal south">S</span>
+    <span class="minimap-cardinal west">W</span>
+  </div>
+
+  <div id="health-bar" class="hidden" aria-hidden="true">
+    <div id="health-fill"></div>
+    <div id="health-label"></div>
+  </div>
+
+  <div id="chat-popups" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="chat" class="closed">
+    <div id="chat-log"></div>
+    <input id="chat-input" type="text" placeholder="Enter message and hit Enter" autocomplete="off" maxlength="240" />
+  </div>
+
+  <div id="debug-overlay" class="closed">
+    <div id="debug-state">Debug info</div>
+  </div>
+
+  <div id="respawn-modal">
+    <div class="respawn-panel">
+      <div class="respawn-title">You were defeated</div>
+      <div class="respawn-body">Click respawn to re-enter the arena.</div>
+      <button id="respawn-button">Respawn</button>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div id="settings">
+      <div class="panel-header">
+        <div style="font-weight:600;">Controls</div>
+        <button id="close-settings">Close</button>
+      </div>
+      <div id="binding-list"></div>
+      <label class="toggle-row">
+        <input id="toggle-debug" type="checkbox" />
+        <span>Show debug overlay</span>
+      </label>
+      <div class="range-row">
+        <label for="minimap-range">Minimap scale</label>
+        <input id="minimap-range" type="range" min="6" max="120" step="1" value="36" />
+        <span id="minimap-range-value">36</span>
+      </div>
+      <div class="spell-builder">
+        <div class="panel-subhead">Spells</div>
+        <div class="spell-builder-body">
+          <div>
+            <div class="subtle-label">Available Spells</div>
+            <div id="spell-pool" class="spell-pool" aria-label="Spell list"></div>
+          </div>
+          <div>
+            <div class="subtle-label">Assign to Quadrants</div>
+            <div class="slot-grid">
+              <div class="spell-slot" data-slot="north">N</div>
+              <div class="spell-slot" data-slot="east">E</div>
+              <div class="spell-slot" data-slot="south">S</div>
+              <div class="spell-slot" data-slot="west">W</div>
+            </div>
+            <small>Drag a spell onto a slot. Slots map to the right-click radial menu.</small>
+          </div>
+        </div>
+      </div>
+      <small>Click a binding then press a key or mouse button to rebind. Pointer lock resumes when closing.</small>
+    </div>
+  </div>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>
